@@ -13,12 +13,14 @@ SOURCES += \
     mainwindow.cpp \
     modules/uj20_unbrick.cpp \
     modules/uj30_unbrick.cpp \
+    modules/uj70_unbrick.cpp \
     serialport.cpp
 
 HEADERS += \
     mainwindow.h \
     modules/uj20_unbrick.h \
     modules/uj30_unbrick.h \
+    modules/uj70_unbrick.h \
     serialport.h
 
 FORMS += \
@@ -31,4 +33,10 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
     images/UJ20_bottom_mod1_vpp.jpg \
-    images/UJ30_top_mod1_vpp.jpg
+    images/UJ30_top_mod1_vpp.jpg \
+    images/uj70_ecu_connector.png \
+    images/uj70_n002_jtag.jpg \
+    images/uj70_software.png \
+    scripts/uj70/m32r_flash.py \
+    scripts/uj70/m32r_jtag.py \
+    scripts/uj70/m32r_kernel.py

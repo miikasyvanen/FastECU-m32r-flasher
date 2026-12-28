@@ -102,7 +102,7 @@ bool serialport::is_serialport_open()
 
 bool serialport::write_data(QByteArray output, bool echo_check)
 {
-    QByteArray msg;
+    QByteArray msg(1, 0);
     QByteArray received;
 
     received.clear();

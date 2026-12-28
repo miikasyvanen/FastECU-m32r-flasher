@@ -13,7 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->mcuModelComboBox->addItem("WA12212920WWW");
     ui->mcuModelComboBox->addItem("WA12212930WWW");
-    ui->mcuModelComboBox->addItem("WA12212970WWW (M32170) in progress");
+    ui->mcuModelComboBox->addItem("WA12212970WWW (M32170, JTAG)");
 
     //ui->writeFlashLineEdit->setText("./roms/0D04680805.bin");
 
@@ -299,6 +299,13 @@ bool MainWindow::writeFileToFlash()
     {
         UJ30_Unbrick *uj30_unbrick = new UJ30_Unbrick(this);
         uj30_unbrick->unbrick_uj30();
+    }
+    if (ui->mcuModelComboBox->currentText() == "WA12212970WWW (M32170, JTAG)")
+    {
+        UJ70_Unbrick uj70_unbrick(this);
+        ui->writeFlashButton->setEnabled(false);
+        uj70_unbrick.unbrick_uj70();
+        ui->writeFlashButton->setEnabled(true);
     }
 
     serial->close_serialport();

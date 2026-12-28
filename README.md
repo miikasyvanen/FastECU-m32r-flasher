@@ -47,6 +47,10 @@ Run software and apply power to ECU. Connect VPP wire to +12v and after that MOD
 ### WA12212970WWW / UJ70
 **A bricked UJ70 can not be reached via K-Line or CAN, so it is written over JTAG.** With the bad ROM that killed two of these ECUs the CPU hangs about 9 ms after every reset, before the program has handled a single K-Line byte. CAN is started and sends a few frames, but the ECU never answers a request. The watchdog resets the CPU and it all starts again. VPP and MOD1 voltage is not needed for JTAG.
 
+**Do not use the +12v MOD1 method of UJ20 / UJ30 on this ECU!** MOD0, MOD1 and FP of the M32170 are 5V pins (absolute maximum VCCE + 0.3V), +12v can destroy the CPU.
+
+The CPU manual also describes a boot mode over serial port SIO1. Nobody has tried it on this ECU as far as we know. JTAG is simpler: five solder bridges and six wires. For the record: [UJ70 boot mode pins](https://github.com/miikasyvanen/FastECU-m32r-flasher/blob/main/images/uj70_boot_mode_pins.jpg)
+
 You need a CH347 adapter with 5V level (tested with Waveshare USB to UART/I2C/SPI/JTAG, both DIP switches ON), its driver and 64-bit Python 3.
 
 - With ECU power off, solder bridges A to E and wires from header N002 to adapter as shown in picture. Keep wires short (10-15 cm)

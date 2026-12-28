@@ -34,6 +34,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 DISTFILES += \
     images/UJ20_bottom_mod1_vpp.jpg \
     images/UJ30_top_mod1_vpp.jpg \
+    images/uj70_boot_mode_pins.jpg \
     images/uj70_ecu_connector.png \
     images/uj70_n002_jtag.jpg \
     images/uj70_software.png \

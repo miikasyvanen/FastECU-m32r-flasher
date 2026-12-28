@@ -65,6 +65,8 @@ You need a CH347 adapter with 5V level (tested with Waveshare USB to UART/I2C/SP
 
 Run software, select "WA12212970WWW (M32170, JTAG)", select file to upload with "Select File"-button, apply power to ECU and click "Write Flash"-button. Whole flash is first read to a backup file, then software shows which blocks differ and asks before writing them. The first 16 KB (reset code and factory CAN loader) are never written. When done, switch +12v off, unplug the JTAG adapter, switch +12v on and use "ECU Init"-button to see that ECU is alive again.
 
+Serial Port setting is not used for JTAG, the scripts find the CH347 adapter by themselves. It is needed only for "ECU Init", which talks via a separate K-Line adapter (ECU connector T2 pin 30). This is optional, you can also check the ECU with a scan tool via CAN.
+
 [UJ70 N002 JTAG header](https://github.com/miikasyvanen/FastECU-m32r-flasher/blob/main/images/uj70_n002_jtag.jpg)
 
 [UJ70 ECU connector](https://github.com/miikasyvanen/FastECU-m32r-flasher/blob/main/images/uj70_ecu_connector.png)
